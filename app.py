@@ -192,7 +192,7 @@ with st.sidebar:
 
     st.subheader("System Information")
 
-    st.write("**AI Model:** FLAN-T5-Small")
+    st.write("**AI Model:** DistilBART-CNN")
     st.write("**Processing:** Local CPU")
     st.write("**Version:** 1.0")
 
@@ -279,8 +279,7 @@ st.caption(
 
 st.caption(
     "Short meeting transcripts are recommended. "
-    "The AI model supports up to 512 input tokens, "
-    "including its instructions."
+    "The AI model supports up to 1024 input tokens. "
 )
 
 
@@ -420,5 +419,5 @@ st.divider()
 
 st.caption(
     "AI Meeting Summarizer | Version 1.0 | "
-    "Powered by Python, Streamlit, and FLAN-T5"
+    "Powered by Python, Streamlit, and DistilBART-CNN"
 )
