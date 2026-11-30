@@ -8,17 +8,19 @@ import torch
 from functools import lru_cache
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
-MODEL_NAME = "google/flan-t5-small"
-MAX_INPUT_TOKENS = 512
+MODEL_NAME = "sshleifer/distilbart-cnn-12-6"
+MAX_INPUT_TOKENS = 1024
 
 
 @lru_cache(maxsize=1)
 def load_model():
-    """Load and cache the pretrained AI model."""
+    """Load and cache the pretrained summarization model."""
 
     tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 
-    model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
+    model = AutoModelForSeq2SeqLM.from_pretrained(
+        MODEL_NAME
+    )
 
     model.eval()
 
@@ -35,16 +37,8 @@ def summarize_meeting(transcript):
 
     tokenizer, model = load_model()
 
-    prompt = (
-        "Summarize the following meeting in two or three "
-        "short sentences. Focus on the main topic, "
-        "important decisions, and assigned tasks. "
-        "Use only information from the meeting.\n\n"
-        f"Meeting: {transcript}\n\nSummary:"
-    )
-
     inputs = tokenizer(
-        prompt,
+        transcript,
         return_tensors="pt"
     )
 
@@ -56,27 +50,24 @@ def summarize_meeting(transcript):
             "Please provide a shorter transcript."
         )
 
-    # Limit output length relative to transcript length.
-    transcript_length = len(
-        tokenizer.encode(
-            transcript,
-            add_special_tokens=False
-        )
-    )
+    # Very short transcripts do not require compression.
+    if input_length <= 25:
+        return transcript
 
-    summary_length = min(
-        80,
-        max(10, transcript_length // 2)
-    )
+    # Adjust summary length according to transcript length.
+    max_length = min(120, max(15, input_length // 2))
+    min_length = min(30, max_length // 2)
 
     with torch.inference_mode():
         outputs = model.generate(
             **inputs,
-            max_new_tokens=summary_length,
+            max_new_tokens=max_length,
+            min_new_tokens=min_length,
             num_beams=4,
-            do_sample=False,
-            length_penalty=0.8,
-            no_repeat_ngram_size=3
+            length_penalty=1.0,
+            early_stopping=True,
+            no_repeat_ngram_size=3,
+            do_sample=False
         )
 
     summary = tokenizer.decode(
