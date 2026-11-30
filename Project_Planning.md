@@ -27,12 +27,12 @@ Reviewing lengthy meeting transcripts manually can be time-consuming. Participan
 Text entry, transcript upload, local AI summarization, task extraction, organized results, text export, and input validation. Users review generated results before relying on them.
 
 ## 5. Software Design
-The modular application separates the Streamlit interface (`app.py`), AI summarization (`summarizer.py`), and task extraction (`task_extractor.py`). The original validated transcript is passed to both processing modules; results are combined for display and export. Task extraction may use rule-based patterns to keep implementation simple. Unknown owners and deadlines must not be invented.
+The modular application separates the Streamlit interface (`app.py`), AI summarization (`summarizer.py`), and task extraction (`task_extractor.py`). The original validated transcript is passed to both processing modules; results are combined for display and export. Task extraction uses rule-based patterns to keep implementation simple. Unknown owners and deadlines must not be invented.
 
 Workflow: User → Streamlit interface → Input validation → Summary generation and task extraction → Results display → Optional text export.
 
 ## 6. Technology Stack
-Python, Streamlit, Hugging Face Transformers, PyTorch, Windows PowerShell, Notepad or IDLE, Git, GitHub, unittest, and Markdown. A lightweight pretrained model will be selected and tested during implementation. No OpenAI API or Visual Studio is required.
+Python, Streamlit, Hugging Face Transformers, PyTorch, Windows PowerShell, Notepad or IDLE, Git, GitHub, unittest, and Markdown. The initial FLAN-T5-Small model was replaced with DistilBART-CNN (sshleifer/distilbart-cnn-12-6) after summary quality issues. The final design uses CPU inference and rule-based task extraction. No OpenAI API or Visual Studio is required.
 
 ## 7. Development Timeline
 | Phase | Activity | Estimated duration |

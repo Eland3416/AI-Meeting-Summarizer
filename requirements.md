@@ -5,7 +5,7 @@
 |---|---|---|
 | FR-01 | Manual transcript entry | User can paste meeting text. |
 | FR-02 | Text file upload | Valid UTF-8 .txt file can be read; invalid files are rejected. |
-| FR-03 | AI summarization | Valid sample transcript produces a nonempty model-generated summary. |
+| FR-03 | AI summarization | Valid sample transcript produces a nonempty model-generated summary; very short inputs (up to 25 model tokens) are returned unchanged. |
 | FR-04 | Action items | Explicit tasks in a sample transcript are identified for review. |
 | FR-05 | Follow-ups | Explicit follow-up activities and deadlines are identified where possible; missing information is not invented. |
 | FR-06 | Results display | Summary, actions, and follow-ups appear in distinct sections. |
@@ -17,9 +17,9 @@
 ## Non-functional Requirements
 - Usability: clear labels and straightforward browser interface.
 - Maintainability: modular Python files, meaningful names, consistent style, and useful comments.
-- Reliability: automated unit tests for validation, extraction, and report formatting; manual end-to-end AI tests.
+- Reliability: automated tests for validation, extraction and AI summarization; manual interface and report export tests.
 - Privacy: process transcripts locally; do not intentionally send transcripts to external services or persist them automatically. Disable optional usage telemetry where supported.
-- Performance: select a CPU-compatible model and establish a practical input limit after hardware testing. Display progress during processing.
+- Performance: use DistilBART-CNN on CPU with a maximum of 1,024 input tokens. Display progress during processing.
 - Portability: support the selected Windows Python environment and document installation and dependencies.
 - Accuracy: generated content is advisory and requires human review; avoid inventing task owners or deadlines.
 
@@ -27,7 +27,7 @@
 - User has a Windows computer with sufficient storage and memory for the selected model.
 - Internet access is available for initial package and model downloads.
 - Transcripts are primarily English, plain text, and supplied by the user.
-- Model selection, supported Python version, and input size limits will be confirmed during development.
+- The selected environment is Python 3.12 on Windows. Uploads are limited to 100 KB and UTF-8 text; the model token limit also applies.
 
 ## Project Scope
 ### In scope
