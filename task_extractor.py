@@ -32,19 +32,33 @@ FOLLOW_UP_PATTERNS = [
 ]
 
 
+
 def split_sentences(transcript):
-    """Separate meeting notes into individual sentences."""
+    """Separate meeting notes into complete sentences."""
 
     if not isinstance(transcript, str) or not transcript.strip():
         raise ValueError("Meeting transcript cannot be empty.")
 
-    sentences = re.split(r"(?<=[.!?])\s+|\n+", transcript)
+    # Preserve paragraph boundaries while joining wrapped lines.
+    paragraphs = re.split(r"\n\s*\n", transcript.strip())
+    sentences = []
 
-    return [
-        sentence.strip()
-        for sentence in sentences
-        if sentence.strip()
-    ]
+    for paragraph in paragraphs:
+        normalized_text = re.sub(r"\s+", " ", paragraph).strip()
+
+        parts = re.split(
+            r"(?<=[.!?])\s+",
+            normalized_text
+        )
+
+        sentences.extend(
+            part.strip()
+            for part in parts
+            if part.strip()
+        )
+
+    return sentences
+
 
 
 def extract_action_items(transcript):
